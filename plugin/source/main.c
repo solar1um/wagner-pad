@@ -62,6 +62,7 @@ static void wlog(const char* fmt, ...) {
 
 ssize_t sceUsbdGetDeviceList_hook(void*** list) {
     ssize_t n = HOOK_CONTINUE(sceUsbdGetDeviceList, ssize_t (*)(void***), list);
+    { static int c = 0; if (c < 3) { c++; wlog("GetDeviceList -> %d", (int)n); } }
     if (n <= 0 || !list || !*list) return n;
     void** l = *list;
     ssize_t out = 0;
@@ -88,8 +89,10 @@ int32_t attr_public plugin_load(int32_t argc, const char* argv[]) {
     sys_dynlib_dlsym(h, "sceUsbdGetDeviceList", &sceUsbdGetDeviceList);
     sys_dynlib_dlsym(h, "sceUsbdGetDeviceDescriptor", &sceUsbdGetDeviceDescriptor);
     sys_dynlib_dlsym(h, "sceUsbdUnrefDevice", &sceUsbdUnrefDevice);
+    wlog("loaded: usbd h=0x%x list=%p desc=%p", h, sceUsbdGetDeviceList, sceUsbdGetDeviceDescriptor);
     if (sceUsbdGetDeviceList && sceUsbdGetDeviceDescriptor) {
         HOOK32(sceUsbdGetDeviceList);
+        wlog("hooked");
     }
     return 0;
 }

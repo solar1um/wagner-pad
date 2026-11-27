@@ -236,11 +236,8 @@ func editPayloadsIni(src string, install bool) string {
 
 // plugins.ini: "[default]" section applies to all games. Keep exactly one wagnerpad.prx entry there.
 func editPluginsIni(src string, install bool) string {
-	bom := ""
-	if strings.HasPrefix(src, "\xef\xbb\xbf") {
-		bom = "\xef\xbb\xbf"
-		src = strings.TrimPrefix(src, "\xef\xbb\xbf")
-	}
+	// GoldHEN does not parse the first section when the file starts with a UTF-8 BOM, so never write one.
+	src = strings.TrimPrefix(src, "\xef\xbb\xbf")
 	lines := splitLines(src)
 	var out []string
 	for _, l := range lines {
@@ -264,10 +261,7 @@ func editPluginsIni(src string, install bool) string {
 	}
 	// drop sections left empty by the removal
 	out = dropEmptySections(out)
-	if install && bom == "" {
-		bom = "\xef\xbb\xbf"
-	}
-	return bom + joinLines(out)
+	return joinLines(out)
 }
 
 func dropEmptySections(lines []string) []string {
