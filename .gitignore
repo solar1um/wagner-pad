@@ -1,0 +1,5 @@
+bin/
+dist/
+daemon/obj/
+plugin/build/
+installer/files/
