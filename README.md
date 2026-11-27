@@ -20,14 +20,15 @@ Tested on: PS4 Pro, firmware 12.52, GoldHEN 2.4b18.10, GameSir G7 Pro + its 2.4G
 
 1. **On the PS4:** load GoldHEN and turn on its FTP server
    *(GoldHEN → Settings → Server Settings → FTP Server)*.
-2. **On the PC/Mac:** download the installer from [Releases](../../releases) and run it.
-   - **Windows:** double-click `WagnerPad-Installer-windows-amd64.exe`.
+2. **On the PC/Mac:** download the installer from the [download](download) folder and run it.
+   - **Windows:** download [WagnerPad-Installer-windows-amd64.exe](https://github.com/solar1um/wagner-pad/raw/main/download/WagnerPad-Installer-windows-amd64.exe) and double-click it.
      If Windows SmartScreen shows a warning: *More info → Run anyway*.
    - **Mac:** open Terminal and paste:
      ```
-     curl -L -o wagnerpad https://github.com/solar1um/wagner-pad/releases/latest/download/WagnerPad-Installer-darwin-arm64 && chmod +x wagnerpad && ./wagnerpad
+     curl -L -o wagnerpad https://github.com/solar1um/wagner-pad/raw/main/download/WagnerPad-Installer-darwin-arm64 && chmod +x wagnerpad && ./wagnerpad
      ```
-     *(Intel Mac: replace `darwin-arm64` with `darwin-amd64`.)*
+     *(Intel Mac: replace `darwin-arm64` with `darwin-amd64`. Linux: use `linux-amd64` or `linux-arm64`.)*
+     If macOS asks to let Terminal find devices on your local network, click **Allow**.
 3. The installer finds the PS4 by itself, copies the files, enables auto-start and starts Wagner Pad.
    You will see **"Wagner Pad v1.0 activated"** on the TV.
 4. Plug the GameSir **2.4G dongle** into the PS4, set the controller switch to **2.4G** and press **Home**.
